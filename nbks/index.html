@@ -25,15 +25,15 @@
     // --- preprocessing ---
     console.log("--- preprocessing begins ---"); // DEBUG
     const spels = new Map(await FileAttachment("./data/spels.json").json());
-    fieldElem.innerHTML = Array.from(spels.values())
-      .map((spel) => spel.html)
-      .join("");
+    // the spans are made from the spels' fields (fieldHtml), so editing
+    // a spel's leftvw/topvw in spels.json moves it
+    const { centerField, play, fieldHtml } = await import("scoringthespeltair");
+    fieldElem.innerHTML = fieldHtml(spels, { fonts: config.fonts });
     const paras = await FileAttachment("./data/paras.json").json();
     // generated from reunion_tstamps.json by tools/build-scores.mjs
     const scores = await FileAttachment("./data/scores.json").json();
     console.log("--- preprocessing done ---"); // DEBUG
 
-    const { centerField, play } = await import("scoringthespeltair");
     centerField(fieldElem);
     if (config.running) play(config, fieldElem, spels, paras, scores);
   </script>
