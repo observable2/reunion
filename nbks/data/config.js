@@ -2,7 +2,7 @@ import { defaultConfig } from "scoringthespeltair";
 
 const config = {
   ...defaultConfig,
-  startPara: 0,
+  startField: 0,
   // whole spels fade in and out
   charFades: false,
   // 0: no autofade; the whole field is wiped after each score
